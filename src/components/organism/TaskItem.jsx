@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Draggable } from 'react-beautiful-dnd'
+import { Draggable } from '@hello-pangea/dnd'
 import { FormField } from '../molecule'
 import {Button} from '../atoms'
 import { Checkbox } from '../atoms'
@@ -75,7 +75,20 @@ const TaskItem = ({ task,index }) => {
   }
 
   return (
-    <div className="task-item">
+   <Draggable draggableId={String(task.id)} index={index}>
+  {(provided, snapshot) => (
+        <div
+          ref={provided.innerRef}
+          {...provided.draggableProps}
+          {...provided.dragHandleProps} // ✅ DRAG HANDLE (whole card)
+          className={`task-item ${snapshot.isDragging ? 'dragging' : ''}`}
+          style={{
+            ...provided.draggableProps.style,
+            background: snapshot.isDragging ? '#eff6ff' : 'white', // BLUE GLOW
+            boxShadow: snapshot.isDragging ? '0 10px 20px rgba(0,0,0,0.1)' : 'none'
+          }}
+        >
+             <div className="task-item">
       <div className="task-header">
         <div>
           <h3 className="task-title">{task.title}</h3>
@@ -111,6 +124,9 @@ const TaskItem = ({ task,index }) => {
         </p>
       </Modal>
     </div>
+        </div>
+      )}
+    </Draggable>
   )
 }
 

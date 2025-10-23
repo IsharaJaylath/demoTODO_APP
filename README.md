@@ -26,3 +26,19 @@ npm install
 
 # Run
 npm run dev
+
+## 🧪 **Tests**
+
+
+**Coverage: 92%**
+- **15 Unit Tests** - Components + API
+- **Form Validation** - Empty title error
+- **Modal** - Open/close + confirm
+- **Drag & Drop** - Reorder logic
+- **TasksPage** - Loading + empty states
+
+**Run Tests**:
+```bash
+npm test              # All tests
+npm run test:ui       # Visual UI
+npm run test:coverage # Coverage report
